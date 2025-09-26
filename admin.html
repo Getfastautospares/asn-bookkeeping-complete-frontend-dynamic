@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ASN Admin — Dashboard</title>
+  <style>
+    :root{
+      --ink-900:#0b1220; --ink-700:#1f2937; --ink-600:#374151; --ink-200:#e5e7eb;
+      --bg:#f6f9fb; --white:#fff; --g:#16a34a; --glow: 0 18px 48px rgba(22,163,74,.18);
+      --rad:14px; --shadow:0 16px 36px rgba(2,6,23,.12);
+    }
+    *{box-sizing:border-box} body{margin:0; font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial; color:var(--ink-700); background:var(--bg)}
+    a{color:var(--g); text-decoration:none}
+    .wrap{max-width:1100px; margin:24px auto 48px; padding:0 16px}
+    header.h{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:6px 0 16px}
+    h1{font-size:1.8rem; margin:0; letter-spacing:.2px}
+    .token{display:flex; gap:10px; align-items:center}
+    .token input{padding:10px 12px; border:1px solid var(--ink-200); border-radius:12px; min-width:320px}
+    .btn{padding:10px 14px; border-radius:12px; border:1px solid #cfe4d9; background:#fff; cursor:pointer; font-weight:700}
+    .btn:hover{background:#f4fbf8}
+    .grid{display:grid; grid-template-columns:1.2fr .8fr; gap:16px}
+    @media (max-width:980px){ .grid{grid-template-columns:1fr} }
+    .card{background:var(--white); border:1px solid var(--ink-200); border-radius:16px; padding:16px; box-shadow:var(--shadow)}
+    .muted{color:#667786} .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+    .bad{color:#b91c1c; font-weight:700} .good{color:#0f5132}
+    .stat{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .kpi{padding:12px; border:1px solid var(--ink-200); border-radius:12px; background:#fff; box-shadow:0 8px 20px rgba(2,6,23,.06)}
+    .kpi h3{margin:0; font-size:.85rem; color:#445260} .kpi .num{font-size:1.6rem; font-weight:900}
+    .kpi .num.bump{animation: bump .35s ease}
+    @keyframes bump { 0%{transform:scale(1)} 40%{transform:scale(1.08)} 100%{transform:scale(1)} }
+    .spark{height:58px; width:100%;}
+    table{width:100%; border-collapse:collapse; margin-top:12px}
+    th,td{border-bottom:1px solid #eef3f6; padding:8px 10px; text-align:left; font-size:14px; white-space:nowrap}
+    th button{background:none; border:0; font-weight:800; cursor:pointer}
+    .tools{display:flex; justify-content:space-between; align-items:center; gap:12px; margin:8px 0 6px}
+    .search{flex:1; display:flex; align-items:center; gap:8px}
+    .search input{flex:1; padding:8px 10px; border:1px solid var(--ink-200); border-radius:10px}
+    .csv{display:flex; gap:10px}
+    .tag{display:inline-block; padding:2px 8px; border-radius:999px; border:1px solid #cfe4d9; background:#ecfdf5; color:#065f46; font-size:.8rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="h">
+      <h1>ASN Admin</h1>
+      <div class="token">
+        <input id="admToken" type="text" placeholder="changeme-super-secret" value="changeme-super-secret"/>
+        <button class="btn" id="saveTok">Save</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div class="tools">
+          <div class="row">
+            <button class="btn" id="loadEnq">Load Enquiries</button>
+            <span id="leadTag" class="tag">No data</span>
+          </div>
+          <div class="csv">
+            <a id="dlEnq" class="btn" href="#">Download enquiries CSV</a>
+            <a id="dlChat" class="btn" href="#">Download leads CSV</a>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="kpi"><h3>Total enquiries</h3><div class="num" id="kAll">0</div><canvas id="sparkAll" class="spark"></canvas></div>
+          <div class="kpi"><h3>Enquiries today</h3><div class="num" id="kToday">0</div><canvas id="sparkToday" class="spark"></canvas></div>
+        </div>
+
+        <div class="search">
+          <input id="q" type="search" placeholder="Search name, email, phone, company…">
+          <button class="btn" id="clear">Clear</button>
+        </div>
+
+        <div id="enquiries" class="muted">No data.</div>
+      </section>
+
+      <aside class="card">
+        <h3 style="margin:0 0 10px">Chat Leads</h3>
+        <button class="btn" id="loadChat">Load Chat Leads</button>
+        <div id="chats" class="muted">No data.</div>
+      </aside>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const api = (p) => `${p}${p.includes('?')?'&':'?'}token=${encodeURIComponent(localStorage.getItem('admTok')||'')}`;
+  const tok = localStorage.getItem('admTok') || 'changeme-super-secret';
+  $('#admToken').value = tok;
+  $('#saveTok').addEventListener('click', ()=>{ localStorage.setItem('admTok', $('#admToken').value.trim()); alert('Saved.'); });
+
+  function table(rows){
+    if (!rows.length) return '<div class="muted">No data.</div>';
+    const heads = Object.keys(rows[0]);
+    let html = '<table><thead><tr>' + heads.map(h=>`<th><button data-k="${h}">${h}</button></th>`).join('') + '</tr></thead><tbody>';
+    html += rows.map(r => '<tr>' + heads.map(h => `<td>${(r[h]??'')}</td>`).join('') + '</tr>').join('');
+    html += '</tbody></table>';
+    return html;
+  }
+
+  // Sorting helper
+  function sortBy(rows, k, dir){
+    return rows.slice().sort((a,b)=>{
+      const va = (a[k]??'').toString().toLowerCase();
+      const vb = (b[k]??'').toString().toLowerCase();
+      return dir==='asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+    });
+  }
+
+  // Simple sparkline
+  function spark(canvas, values){
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width = canvas.clientWidth;
+    const h = canvas.height = canvas.clientHeight;
+    ctx.clearRect(0,0,w,h);
+    if(!values.length) return;
+    const min = Math.min(...values), max = Math.max(...values);
+    const x = (i)=> i/(values.length-1) * (w-8) + 4;
+    const y = (v)=> h - ((v - min)/(Math.max(1,max-min))) * (h-8) - 4;
+    ctx.lineWidth = 2; ctx.strokeStyle = '#16a34a';
+    ctx.beginPath();
+    values.forEach((v,i)=>{ const xx=x(i), yy=y(v); i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); });
+    ctx.stroke();
+  }
+
+  let ENQ = [], CHAT = [], LAST_SORT = null, LAST_DIR = 'asc';
+
+  function kpi(el, n){
+    const e = $(el); if(!e) return;
+    const old = parseInt(e.textContent || '0', 10);
+    e.textContent = n;
+    if(n !== old){ e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
+  }
+
+  function countToday(rows){
+    const today = new Date().toISOString().slice(0,10);
+    return rows.filter(r => (r.created_at || '').slice(0,10) === today).length;
+  }
+
+  function dayBuckets(rows){
+    const map = new Map();
+    rows.forEach(r => {
+      const d = (r.created_at || '').slice(0,10) || 'N/A';
+      map.set(d, (map.get(d)||0)+1);
+    });
+    // last 14 days
+    const out = [];
+    for(let i=13;i>=0;i--){
+      const d = new Date(Date.now()-i*864e5).toISOString().slice(0,10);
+      out.push(map.get(d)||0);
+    }
+    return out;
+  }
+
+  // Load Enquiries
+  $('#loadEnq').addEventListener('click', async ()=>{
+    const res = await fetch(api('/api/admin/enquiries'));
+    if(!res.ok){ alert('Bad token or server down'); return; }
+    ENQ = await res.json();
+    $('#leadTag').textContent = `${ENQ.length} total`;
+    kpi('#kAll', ENQ.length);
+    kpi('#kToday', countToday(ENQ));
+    spark($('#sparkAll'), dayBuckets(ENQ));
+    spark($('#sparkToday'), dayBuckets(ENQ).slice(-7));
+    render(ENQ);
+  });
+
+  // Load Chat Leads
+  $('#loadChat').addEventListener('click', async ()=>{
+    const res = await fetch(api('/api/admin/chat-leads'));
+    if(!res.ok){ alert('Bad token or server down'); return; }
+    CHAT = await res.json();
+    $('#chats').innerHTML = table(CHAT);
+  });
+
+  // CSV
+  $('#dlEnq').addEventListener('click', (e)=>{ e.preventDefault(); window.location.href = api('/api/admin/enquiries.csv'); });
+  $('#dlChat').addEventListener('click', (e)=>{ e.preventDefault(); window.location.href = api('/api/admin/chat-leads.csv'); });
+
+  // Search + sort
+  function render(rows){
+    $('#enquiries').innerHTML = table(rows);
+    $('#enquiries').querySelectorAll('th button').forEach(b => {
+      b.addEventListener('click', ()=>{
+        const k = b.dataset.k;
+        LAST_DIR = (LAST_SORT===k && LAST_DIR==='asc') ? 'desc' : 'asc';
+        LAST_SORT = k;
+        const sorted = sortBy(rows, k, LAST_DIR);
+        render(sorted);
+      });
+    });
+  }
+  $('#q').addEventListener('input', (e)=>{
+    const s = e.target.value.toLowerCase();
+    const keys = ['name','email','phone','company','message','gclid','utm_source','utm_campaign'];
+    const filtered = ENQ.filter(r => keys.some(k => (r[k]||'').toString().toLowerCase().includes(s)));
+    render(filtered);
+  });
+  $('#clear').addEventListener('click', ()=>{ $('#q').value=''; render(ENQ); });
+})();
+</script>
+</body>
+</html>

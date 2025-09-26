@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book a Free Demo — ASN Bookkeeping</title>
+  <meta name="description" content="Book a free demo or send an enquiry to ASN Bookkeeping. Choose a time, tell us your needs, and we’ll confirm your session." />
+  <!-- Reuse your main styles, then add page-specific demo.css -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="demo.css" />
+  <link rel="stylesheet" href="demo-fix.css?v=1"> 
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ASN Bookkeeping Home">
+  <img src="asn-logo.jpg" alt="ASN Bookkeeping logo" class="brand-logo">
+</a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <ul id="navMenu" class="nav-list">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a class="active" href="demo.html">Book Free Demo</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
+        <a class="btn btn-ghost btn-lg" class="call-tracked" data-dni="1" data-base-number="+18005551234" href="tel:+18005551234">Contact Us</a>
+        <a class="btn btn-primary btn-lg" class="wa-tracked" data-wa-base="18005551234" href="https://wa.me/18005551234" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+</div>
+  </header>
+
+  <!-- Main -->
+  <main id="main" class="section demo-page">
+    <div class="container">
+      <header class="demo-header">
+        <h1 class="page-title">Book a Free Demo</h1>
+        <p class="page-sub">Pick a time that works or send a quick enquiry—our team will get back shortly.</p>
+      </header>
+
+      <div class="demo-wrap">
+        <!-- LEFT: Forms -->
+        <div class="demo-main">
+          <!-- Tabs -->
+          <div class="tabs" role="tablist" aria-label="Demo options">
+            <button id="tab-enquiry" class="tab active" role="tab" aria-selected="true" aria-controls="panel-enquiry">Enquiry</button>
+          </div>
+
+          <!-- Enquiry -->
+          <section id="panel-enquiry" class="tab-panel" role="tabpanel" aria-labelledby="tab-enquiry">
+            <form id="enquiryForm" class="card demo-card" method="post" action="/api/enquiry" novalidate data-reveal="up">
+              <h3 class="h3">Send an Enquiry</h3>
+<p class="lead">Tell us what you need—software, deadlines, clean-up level, etc.</p>
+
+<div class="form-grid" data-stagger>
+  <label>Full name
+    <input type="text" name="name" required placeholder="Your name">
+  </label>
+
+  <label>Work email
+    <input type="email" name="email" required placeholder="you@company.com">
+  </label>
+
+  <label>Phone
+    <input type="tel" name="phone" required placeholder="+1 (555) 000-0000">
+  </label>
+
+  <label>Company
+    <input type="text" name="company" placeholder="Company LLC">
+  </label>
+
+  <label>Monthly transactions (approx.)
+    <select name="volume" required>
+      <option>0-200</option>
+      <option>200-500</option>
+      <option>500-1000</option>
+      <option>1000+</option>
+    </select>
+  </label>
+
+  <fieldset class="checks">
+    <legend>Services needed</legend>
+    <label><input type="checkbox" name="services" value="Monthly bookkeeping"> Monthly bookkeeping</label>
+    <label><input type="checkbox" name="services" value="Clean-up / catch-up"> Clean-up / catch-up</label>
+    <label><input type="checkbox" name="services" value="Payroll"> Payroll</label>
+    <label><input type="checkbox" name="services" value="AP / AR"> AP / AR</label>
+    <label><input type="checkbox" name="services" value="Management reporting"> Management reporting</label>
+    <label><input type="checkbox" name="services" value="Sales tax"> Sales tax</label>
+  </fieldset>
+
+  <label class="span-2">Your message
+    <textarea name="message" rows="3" placeholder="Share any details you want us to know…"></textarea>
+  </label>
+
+  <div class="form-actions span-2">
+    <button type="submit" class="btn btn-primary btn-lg" id="enquirySubmit">Submit Enquiry</button>
+    <a class="btn btn-ghost btn-lg" class="call-tracked" data-dni="1" data-base-number="+18005551234" href="tel:+18005551234">Contact Us</a>
+    <a class="btn btn-primary btn-lg" class="wa-tracked" data-wa-base="18005551234" href="https://wa.me/18005551234" target="_blank" rel="noopener">WhatsApp</a>
+    <p class="micro">By submitting, you agree to our privacy practices.</p>
+  </div>
+</div>
+
+<!-- keep your attribution hidden fields if you already had them -->
+<input type="hidden" id="gclid" name="gclid">
+<input type="hidden" id="utm_source" name="utm_source">
+<input type="hidden" id="utm_campaign" name="utm_campaign">
+<input type="hidden" id="utm_medium" name="utm_medium">
+<input type="hidden" id="utm_term" name="utm_term">
+<input type="hidden" id="utm_content" name="utm_content">
+
+            </form>
+          </section>
+
+          
+<!-- ====== /Schedule Your Demo ====== -->
+
+        </div>
+
+        <!-- RIGHT: About & Achievements (sticky) -->
+        <aside class="demo-aside" aria-label="About & Achievements">
+          <div class="card sticky" data-reveal="up">
+            <h3 class="aside-title">About ASN Bookkeeping</h3>
+            <p class="aside-copy">
+              We deliver accurate, tax‑ready books every month using a proven close checklist.
+              Expect clear reports, faster decisions, and audit‑ready records.
+            </p>
+
+            <ul class="list-check">
+              <li>US GAAP‑aligned processes</li>
+              <li>AP/AR, payroll, and sales tax support</li>
+              <li>Dedicated bookkeeper + backup coverage</li>
+              <li>Works with QuickBooks, Xero, Zoho, NetSuite</li>
+            
+</ul>
+
+<!-- Auto-sliding highlights to fill left area -->
+<div class="mini-slider" id="leftSlider" aria-label="Highlights">
+  <article class="mini-card active">
+    <div class="mini-ic">⚡</div>
+    <h4>Onboard in 48 Hours</h4>
+    <p>Kickoff fast with a checklist-driven migration and secure access setup.</p>
+  </article>
+
+  <article class="mini-card">
+    <div class="mini-ic">📅</div>
+    <h4>Month-End in 5 Days</h4>
+    <p>Close calendar with reconciliations, accruals, and review notes you can act on.</p>
+  </article>
+
+  <article class="mini-card">
+    <div class="mini-ic">🧾</div>
+    <h4>Audit‑Ready Books</h4>
+    <p>Documented workflows, attachments, and trails that make audits painless.</p>
+  </article>
+
+  <article class="mini-card">
+    <div class="mini-ic">👤</div>
+    <h4>Dedicated Bookkeeper</h4>
+    <p>One owner + backup. Slack/WhatsApp support for quick answers.</p>
+  </article>
+
+  <div class="mini-dots" role="tablist" aria-label="Highlight slides"></div>
+  <div class="mini-progress" aria-hidden="true"><span></span></div>
+</div>
+
+    <div class="achievements" data-stagger>
+  <div class="ach">
+    <div class="ach-num"><span class="count" data-count="100" data-suffix="+"></span></div>
+    <div class="ach-label">Clients</div>
+  </div>
+  <div class="ach">
+    <div class="ach-num"><span class="count" data-count="1000000" data-compact="1" data-suffix="+"></span></div>
+    <div class="ach-label">Reconciliations</div>
+  </div>
+  <div class="ach">
+    <div class="ach-num"><span class="count" data-count="99.2" data-decimals="1" data-suffix="%"></span></div>
+    <div class="ach-label">On-time closes</div>
+  </div>
+  <div class="ach">
+    <div class="ach-num"><span class="count" data-count="4.9" data-decimals="1" data-suffix="/5"></span></div>
+    <div class="ach-label">Client rating</div>
+  </div>
+</div>
+
+            <h4 class="aside-sub">Tools we support</h4>
+<div class="logo-strip" data-marquee aria-label="Tools we support">
+  <div class="strip-track">
+    <span class="pill">QuickBooks</span>
+    <span class="pill">Xero</span>
+    <span class="pill">Zoho</span>
+    <span class="pill">NetSuite</span>
+    <span class="pill">Bill</span>
+    <span class="pill">Stripe</span>
+
+    <!-- duplicate for seamless loop -->
+    <span class="pill">QuickBooks</span>
+    <span class="pill">Xero</span>
+    <span class="pill">Zoho</span>
+    <span class="pill">NetSuite</span>
+    <span class="pill">Bill</span>
+    <span class="pill">Stripe</span>
+  </div>
+</div>
+
+
+            <h4 class="aside-sub">Support hours</h4>
+            <p class="aside-copy">Mon–Fri, 9am–6pm (your local time). Priority support available.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand brand--footer"><span class="brand-mark">A</span><span class="brand-text">ASN Bookkeeping</span></div>
+        <p class="micro">© <span id="year"></span> ASN Bookkeeping. All rights reserved.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul class="list-unstyled">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#why">Why Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="list-unstyled">
+          <li><a class="call-tracked" data-dni="1" data-base-number="+18005551234" href="tel:+18005551234">(800) 555‑1234</a></li>
+          <li><a href="mailto:hello@asnbookkeeping.example">hello@asnbookkeeping.example</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="demo.js" defer></script>
+  <button id="backToTop" class="back-top" aria-label="Back to top">↑</button>
+  <!-- ASN Chat Widget -->
+<button id="chatFab" class="chat-fab" aria-label="Chat with us">💬</button>
+
+<section id="chatPanel" class="chat-panel" hidden aria-label="ASN Chat">
+  <header class="chat-head">
+    <div>
+      <strong>ASN Assistant</strong>
+      <div class="sub">Ask about services, pricing, process…</div>
+    </div>
+    <div class="chat-actions">
+      <button id="chatAgent" class="btn btn-ghost btn-sm" title="Chat with a live agent">Agent</button>
+      <button id="chatClose" class="btn btn-ghost btn-sm" title="Close">✕</button>
+    </div>
+  </header>
+
+  <div id="chatMsgs" class="chat-msgs" role="log" aria-live="polite"></div>
+
+  <div class="chat-chips">
+    <button class="chip" data-q="What services do you offer?">Services</button>
+    <button class="chip" data-q="How do you price?">Pricing</button>
+    <button class="chip" data-q="How does it work?">Process</button>
+    <button class="chip" data-q="Can we book a demo?">Book a demo</button>
+  </div>
+
+  <form id="chatForm" class="chat-input" autocomplete="off">
+    <input id="chatText" type="text" placeholder="Type your question…" aria-label="Your message" required>
+    <button class="btn btn-primary">Send</button>
+  </form>
+</section>
+<!-- ================= ASN Agent (gated) — drop-in block ================= -->
+<style>
+  /* === Scoped size/position (no conflicts) === */
+  :root{
+    --asnX-width-desktop: 420px;
+    --asnX-width-tablet:  360px;
+    --asnX-fab-size:      56px;
+    --asnX-gap:           20px;   /* gap between FAB and panel */
+    --asnX-bottom-extra:  0px;    /* tweak if you have another sticky bar */
+  }
+  .asnX * { box-sizing: border-box; font-family: inherit; }
+
+  /* Floating Action Button */
+  .asnX-fab{
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + var(--asnX-bottom-extra));
+    width: var(--asnX-fab-size);
+    height: var(--asnX-fab-size);
+    border-radius: 50%;
+    border: 0;
+    background: #111;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    z-index: 80;
+  }
+  .asnX-fab::before{ content: "💬"; font-size: 20px; }
+
+  /* Panel */
+  .asnX-panel{
+    position: fixed;
+    right: 16px;
+    bottom: calc(
+      var(--asnX-fab-size) + var(--asnX-gap) + 16px +
+      env(safe-area-inset-bottom, 0px) + var(--asnX-bottom-extra)
+    );
+    width: var(--asnX-width-desktop);
+    max-width: min(92vw, var(--asnX-width-desktop));
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 16px;
+    box-shadow: 0 20px 48px rgba(0,0,0,.18);
+    overflow: hidden;
+    z-index: 90;
+  }
+  .asnX-header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 12px 14px; border-bottom: 1px solid #eee; background:#fafafa;
+  }
+  .asnX-header strong{ font-weight: 700; }
+  .asnX-close{
+    border:0; background:transparent; font-size: 18px; cursor:pointer;
+    width:32px; height:32px; border-radius:8px;
+  }
+  .asnX-close:hover{ background:#f1f1f1; }
+
+  .asnX-body{ padding: 12px; }
+  .asnX-msgs{
+    height: auto;
+    max-height: min(52vh, 440px);
+    overflow:auto;
+    padding: 4px;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .asnX-msg{
+    font-size: 14px; line-height: 1.45; padding: 10px 12px; border-radius:12px; max-width: 85%;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .asnX-msg.bot{ background:#f7f7f9; color:#222; align-self:flex-start; }
+  .asnX-msg.you{ background:#111; color:#fff; align-self:flex-end; }
+
+  .asnX-form{ display:grid; grid-template-columns: 1fr 1fr auto; gap:8px; margin-top: 10px; }
+  .asnX-form input{
+    padding: 10px 12px; border:1px solid #ddd; border-radius:10px; font-size:14px; width:100%;
+  }
+  .asnX-btn{
+    padding: 10px 14px; border:0; border-radius:10px; background:#111; color:#fff; cursor:pointer; font-weight:600;
+  }
+  .asnX-btn:disabled{ opacity:.6; cursor:not-allowed; }
+
+  /* Step layouts */
+  .asnX-step1{ grid-template-columns: 1fr 1fr auto; }
+  .asnX-step2{ grid-template-columns: 1fr auto; }
+
+  /* Tablet */
+  @media (max-width: 960px){
+    .asnX-panel{
+      width: var(--asnX-width-tablet);
+      max-width: min(92vw, var(--asnX-width-tablet));
+      bottom: calc(max(96px, var(--asnX-fab-size) + var(--asnX-gap)) + var(--asnX-bottom-extra));
+    }
+    .asnX-msgs{ max-height: min(56vh, 400px); }
+  }
+  /* Phones */
+  @media (max-width: 560px){
+    .asnX-panel{
+      left: 12px; right: 12px; width: auto;
+      bottom: calc(max(110px, var(--asnX-fab-size) + 24px) + env(safe-area-inset-bottom, 0px) + var(--asnX-bottom-extra));
+    }
+    .asnX-msgs{ max-height: min(60vh, 360px); }
+    .asnX-step1{ grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="asnX" aria-live="polite">
+  <button class="asnX-fab" aria-label="Open ASN Assistant" aria-expanded="false"></button>
+
+  <div class="asnX-panel" role="dialog" aria-labelledby="asnXTitle" hidden>
+    <div class="asnX-header">
+      <strong id="asnXTitle">ASN Assistant</strong>
+      <button class="asnX-close" aria-label="Close">×</button>
+    </div>
+
+    <div class="asnX-body">
+      <div class="asnX-msgs" id="asnXMsgs"></div>
+
+      <!-- Step 1: gate with name + phone -->
+      <form class="asnX-form asnX-step1" id="asnXForm">
+        <input type="text" id="asnXName" name="name" placeholder="Your name" required>
+        <input type="tel" id="asnXPhone" name="phone" placeholder="Phone number" required>
+        <button type="submit" class="asnX-btn">Start chat</button>
+      </form>
+
+      <!-- Step 2: chat input (hidden until step 1 passes) -->
+      <form class="asnX-form asnX-step2" id="asnXChatForm" hidden>
+        <input type="text" id="asnXInput" placeholder="Type your question…" required>
+        <button type="submit" class="asnX-btn">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const root  = document;
+  const $     = (sel, el=root) => el.querySelector(sel);
+
+  const fab    = $('.asnX-fab');
+  const panel  = $('.asnX-panel');
+  const closeB = $('.asnX-close');
+  const msgs   = $('#asnXMsgs');
+
+  const form1  = $('#asnXForm');
+  const nameI  = $('#asnXName');
+  const phoneI = $('#asnXPhone');
+
+  const form2  = $('#asnXChatForm');
+  const input  = $('#asnXInput');
+
+  function openPanel(){
+    panel.hidden = false;
+    fab.setAttribute('aria-expanded', 'true');
+    if(!msgs.dataset.boot){
+      boot();
+    }
+  }
+  function closePanel(){
+    panel.hidden = true;
+    fab.setAttribute('aria-expanded', 'false');
+  }
+  fab.addEventListener('click', openPanel);
+  closeB.addEventListener('click', closePanel);
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && !panel.hidden) closePanel(); });
+
+  function addMsg(text, who='bot'){
+    const m = document.createElement('div');
+    m.className = 'asnX-msg ' + who;
+    m.textContent = text;
+    msgs.appendChild(m);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function boot(){
+    msgs.dataset.boot = '1';
+    addMsg('Hi! Before we chat, please share your name and phone so we can connect you with the right agent.');
+  }
+
+  // Simple phone validator: 10–15 digits after stripping formatting
+  function validPhone(val){
+    const digits = (val || '').replace(/\D/g, '');
+    return digits.length >= 10 && digits.length <= 15;
+  }
+
+  // Step 1: collect details, then unlock chat
+  form1.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name  = nameI.value.trim();
+    const phone = phoneI.value.trim();
+
+    if(!name){ nameI.focus(); return; }
+    if(!validPhone(phone)){
+      phoneI.setCustomValidity('Enter a valid phone number (10–15 digits).');
+      phoneI.reportValidity();
+      phoneI.focus();
+      return;
+    }
+    phoneI.setCustomValidity('');
+
+    // Save locally if you want to forward to backend later
+    panel.dataset.customerName  = name;
+    panel.dataset.customerPhone = phone;
+
+    addMsg(`Thanks ${name}! You're connected. Ask us anything about engines & transmissions.`, 'bot');
+
+    // Switch to chat UI
+    form1.hidden = true;
+    form2.hidden = false;
+    input.focus();
+  });
+
+  // Step 2: chat (demo echo; replace with your backend)
+  form2.addEventListener('submit', function(e){
+    e.preventDefault();
+    const q = input.value.trim();
+    if(!q) return;
+    addMsg(q, 'you');
+    input.value = '';
+    setTimeout(()=> addMsg('Got it. An agent will reply here shortly or call you back if needed.', 'bot'), 400);
+  });
+})();
+</script>
+<!-- ================= /ASN Agent (gated) ================= -->
+
+
+</body>
+</html>

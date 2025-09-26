@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blog — ASN Bookkeeping</title>
+  <meta name="description" content="Guides, checklists, and tips on bookkeeping, AP/AR, payroll, and month-end close." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html#home"><span class="brand-mark">A</span><span class="brand-text">ASN Bookkeeping</span></a>
+      <nav class="primary-nav" aria-label="Primary">
+        <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <ul id="navMenu" class="nav-list">
+          <li><a class="nav-link" href="index.html#home">Home</a></li>
+          <li><a class="nav-link" href="index.html#services">Services</a></li>
+          <li><a class="nav-link" href="index.html#about">About</a></li>
+          <li><a class="nav-link active" href="blog.html">Blog</a></li>
+          <li>
+  <a class="nav-link nav-call" href="tel:+18005551234" aria-label="Call us now">
+    Contact
+  </a>
+</li>
+
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="section-title">ASN Blog</h1>
+      <p class="section-lead">Practical bookkeeping tips and workflows that keep your books clean and audit-ready.</p>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="icon-badge">📘</div>
+          <h3><a href="#">Month-End Close Checklist (Download)</a></h3>
+          <p>Step-by-step tasks to close books on time with fewer errors.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge">⚙️</div>
+          <h3><a href="#">AP Automation: From Bills to Approvals</a></h3>
+          <p>Bill, rules, and approval flows that shrink cycle times.</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge">📊</div>
+          <h3><a href="#">Revenue Reconciliation for SaaS & eCom</a></h3>
+          <p>Match gateway payouts to orders and GL—without the mess.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand brand--footer"><span class="brand-mark">A</span><span class="brand-text">ASN Bookkeeping</span></div>
+        <p class="micro">© <span id="year"></span> ASN Bookkeeping. All rights reserved.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul class="list-unstyled">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#why">Why Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="list-unstyled">
+          <li><a href="tel:+18005551234">(800) 555-1234</a></li>
+          <li><a href="mailto:hello@asnbookkeeping.example">hello@asnbookkeeping.example</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <button id="backToTop" class="back-top" aria-label="Back to top">↑</button>
+  <script>
+    // Keep Blog highlighted on this page
+    document.querySelectorAll('.nav-link').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === 'blog.html');
+    });
+  </script>
+  <!-- Sticky CTA: WhatsApp | Call | Book Demo -->
+<div class="sticky-cta" role="region" aria-label="Quick contact actions">
+  <!-- apna number yaha replace karo: +18005551234 -->
+  <a class="cta-pill wa"   href="https://wa.me/18005551234?text=Hi%20ASN%20Bookkeeping%2C%20I%27d%20like%20to%20chat." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="cta-pill call" href="tel:+18005551234">Call</a>
+  <a class="cta-pill demo" href="demo.html">Book Demo</a>
+</div>
+
+<script>
+  // back-to-top ko sticky bar se takraane se bachao
+  document.body.classList.add('has-cta');
+</script>
+
+</body>
+</html>
